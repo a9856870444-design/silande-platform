@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SILANDE® · Платформа 2027</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='106%20194%2040%2060'%3E%3Cpath%20fill='%230064a3'%20d='M141.92,212.27h-16.76c-.2-1.81-1.08-3.01-2.65-3.61-.98-.8-2.45-1.2-4.41-1.2-3.91,0-5.87,1.1-5.87,3.3,0,2.01,3.52,3.91,10.57,5.72,13.72,3.39,20.59,9.21,20.59,17.41-.39,12.22-8.82,18.43-25.29,18.63-14.3-.6-22.34-6.6-24.1-18.03h17.05c.59,2,1.57,3.5,2.94,4.51,1.37,.8,3.03,1.2,5,1.2,5.09,0,7.64-1.29,7.64-3.9,0-2.2-3.42-4.11-10.29-5.72-13.92-3.39-20.87-9.41-20.87-18.02,.39-11.42,8.13-17.33,23.22-17.73,13.73,.2,21.47,6.02,23.23,17.43Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f8fa;--ink:#0a0a0a;--muted:#6b7280;--line:#e6e8ec;--accent:#0064a3;--accent-soft:#e8f1f8;--red:#b70e0c;--good:#15803d;--bad:#b91c1c;--sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
+.mono{font-family:var(--mono)}
+.top{position:sticky;top:0;z-index:50;background:rgba(247,248,250,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .bar{max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 24px;flex-wrap:wrap}
+.tabs{display:flex;gap:5px;flex-wrap:wrap}
+.tabs button{font-family:var(--sans);font-weight:600;font-size:12px;letter-spacing:.05em;text-transform:uppercase;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 13px;cursor:pointer;color:var(--muted)}
+.tabs button:hover{color:var(--ink)}
+.tabs button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hero{max-width:1180px;margin:0 auto;padding:56px 24px 24px}
+.hero .kicker{font-weight:600;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.hero h1{font-weight:800;font-size:clamp(40px,7vw,80px);line-height:.95;letter-spacing:-.04em;margin:16px 0 18px;text-transform:uppercase}
+.hero .sub{font-size:18px;color:var(--muted);max-width:760px}
+.main{max-width:1180px;margin:0 auto;padding:0 24px 100px}
+.tab{display:none}
+.tab.active{display:block}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:28px 0 16px}
+.sec-head .idx{font-family:var(--mono);font-size:13px;color:var(--accent)}
+.sec-head h2{font-weight:800;font-size:clamp(24px,3vw,30px);letter-spacing:-.02em;line-height:1.05;text-transform:uppercase}
+.kick{font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+h3{font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:22px 0 10px}
+p{margin-bottom:12px}
+.lead{font-size:18px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:18px 0}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat .n{font-weight:800;font-size:26px;letter-spacing:-.02em;color:var(--accent)}
+.stat .n.red{color:var(--red)}
+.stat .l{font-size:12px;color:var(--muted);margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:14px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h4{font-weight:600;font-size:14px;text-transform:uppercase;margin-bottom:6px}
+blockquote{font-weight:500;font-size:19px;line-height:1.4;border-left:3px solid var(--accent);padding:6px 0 6px 20px;margin:14px 0;max-width:840px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:14px 0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+table.zebra tr:nth-child(even) td{background:#fafbfc}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:none}
+th{font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:#fafbfc}
+.growth{font-family:var(--mono);font-weight:500;color:var(--good)}
+.growth.neg{color:var(--bad)}
+.pill{display:inline-block;font-weight:600;font-size:11px;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:4px 10px;margin:0 6px 6px 0}
+.pill.invest{background:var(--accent-soft);color:var(--accent)}
+.pill.hold{background:#eef0f3;color:var(--muted)}
+.pill.bet{background:#fdeceb;color:var(--red)}
+.bars{margin:12px 0}
+.bar{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.bar .lbl{width:230px;font-size:13px;flex:0 0 230px}
+.bar .tr{flex:1;height:10px;background:#eef0f3;border-radius:999px;overflow:hidden}
+.bar .fl{height:100%;background:var(--accent);border-radius:999px}
+.bar .v{font-family:var(--mono);font-size:12px;color:var(--muted);width:40px;text-align:right}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0}
+.tier{background:#fff;border:1px solid var(--line);border-top:3px solid var(--line);border-radius:12px;padding:16px}
+.tier.bronze{border-top-color:#9a7b4f}
+.tier.silver{border-top-color:#8a919a}
+.tier.gold{border-top-color:#b98a2e}
+.tier h4{font-weight:700;font-size:14px;text-transform:uppercase;margin-bottom:2px}
+.tier .rng{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.tier p{font-size:13px;color:var(--muted);margin-top:6px}
+.check{list-style:none;margin:0 0 14px}
+.check li{padding-left:24px;position:relative;margin-bottom:8px}
+.check li::before{content:"✓";position:absolute;left:0;top:0;color:var(--good);font-weight:700}
+.channel{display:flex;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:8px}
+.channel .ic{font-size:20px;line-height:1}
+.channel h4{font-size:14px;font-weight:600;text-transform:uppercase;margin-bottom:2px}
+.channel p{font-size:13px;color:var(--muted);margin:0}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);border:1px solid #d6e4ff;border-radius:8px;padding:3px 10px;font-size:12px;margin:0 6px 6px 0;font-weight:600}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.score .s{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.score .s b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.03em}
+.score .s span{font-size:12px;color:var(--muted)}
+.s.strong b{color:var(--good)} .s.mid b{color:var(--accent)} .s.weak b{color:var(--red)}
+.foot{max-width:1180px;margin:0 auto;padding:32px 24px 70px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+@media(max-width:720px){.hero{padding:44px 20px 20px}.hero h1{font-size:38px}.main{padding:0 20px 80px}.bar .lbl{flex:0 0 120px;width:120px}}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="bar">
+<div style="display:flex;align-items:center"><svg height="22" viewBox="96 190 392 76" aria-hidden="true" style="display:block"><path fill="#b70e0c" d="M484.37,251.62h-46.51v-55.28h45.6v12.56h-27.27v8.17h23.06v12.91h-23.06v8.72h28.18m-85.97,12.91h-23.18v-55.28h23.76c18.57,.2,27.95,9.02,28.15,26.44,0,19.23-9.59,28.84-28.74,28.84Zm-5.57-42.36v29.45h3.81c8.41,0,12.61-5.01,12.61-15.02,.59-10.41-3.71-15.23-12.9-14.43h-3.52Z"/><polyline fill="#0064a3" points="323.01 196.34 343.21 226.38 342.6 213.76 342.6 196.34 360.36 196.34 360.36 251.62 342.91 251.62 322.71 221.57 323.62 234.2 323.62 251.62 305.88 251.62 305.88 196.34"/><path fill="#0064a3" d="M276.68,197.16h-18.56l-20.46,55.08h17.7l2.38-7.19h19l2.02,7.19h18.25m-36.05-18.86l6.28-19.75,6.46,19.75h-12.74Z"/><polyline fill="#0064a3" points="232.35 251.91 188.64 251.91 188.64 196.62 206.51 196.62 206.51 238.99 232.35 238.99"/><rect fill="#0064a3" x="155.92" y="196.33" width="18.33" height="55.29"/><path fill="#0064a3" d="M141.92,212.27h-16.76c-.2-1.81-1.08-3.01-2.65-3.61-.98-.8-2.45-1.2-4.41-1.2-3.91,0-5.87,1.1-5.87,3.3,0,2.01,3.52,3.91,10.57,5.72,13.72,3.39,20.59,9.21,20.59,17.41-.39,12.22-8.82,18.43-25.29,18.63-14.3-.6-22.34-6.6-24.1-18.03h17.05c.59,2,1.57,3.5,2.94,4.51,1.37,.8,3.03,1.2,5,1.2,5.09,0,7.64-1.29,7.64-3.9,0-2.2-3.42-4.11-10.29-5.72-13.92-3.39-20.87-9.41-20.87-18.02,.39-11.42,8.13-17.33,23.22-17.73,13.73,.2,21.47,6.02,23.23,17.43Z"/></svg></div>
+<div class="tabs">
+<button class="active" onclick="show('s1',this)">Стратегия</button>
+<button onclick="show('b1',this)">Бренд</button>
+<button onclick="show('q1',this)">QB</button>
+<button onclick="show('q2',this)">Связка</button>
+<button onclick="show('m1',this)">SMM</button><button onclick="show('m2',this)">SMM Q1</button>
+<button onclick="show('e1',this)">SEO</button>
+
+
+</div>
+</div></div>
+
+<div class="hero">
+<div class="kicker">Marketing Platform / 2027</div>
+<h1>Доказанный узел.</h1>
+<p class="sub">Одна система на все швы фасада и стеклопакета — испытание до сделки, гарантия по проекту.</p>
+<div class="stats">
+<div class="stat"><div class="n">≈40%</div><div class="l">выручки — MF881 структурный 2K</div></div>
+<div class="stat"><div class="n">+1 970%</div><div class="l">рост MF850, дорожные швы</div></div>
+<div class="stat"><div class="n red">19,1%</div><div class="l">маржа 2026 — рост куплен скидкой</div></div>
+<div class="stat"><div class="n">86,5%</div><div class="l">выручки — фасад + стеклопакеты</div></div>
+</div>
+</div>
+
+<div class="main">
+<script>
+function show(id,btn){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
+</script>
+
+<section class="tab active" id="s1">
+<div class="sec-head"><span class="idx">01</span><h2>Маркетинговая стратегия 2027</h2></div>
+<p class="lead">Главная мысль: SILANDE перестаёт продавать материал и начинает продавать инженерное решение фасада — доказанный узел с испытанием до сделки. В первую очередь — для структурного остекления в девелопменте и высотном строительстве.</p>
+<h3>Главная проблема</h3>
+<div class="grid">
+<div class="card"><h4> Рост покупается маржой</h4><p>Выручка выросла на +52%, но маржа упала с 30–33% до 16–22%. Это значит, что сейчас рост достигается скидками. Если не изменить способ продажи, следующий рост принесёт убыток.</p></div>
+<div class="card"><h4> Продукт сильнее бренда</h4><p>У SILANDE есть полный узел и испытания, но рынок этого не видит: на сайте ноль документов, у продавцов три разных сообщения, кейсов нет.</p></div>
+</div>
+<p>Поэтому цель — <strong>не выручка, а два сдвига</strong>: платят не за материал, а за доказанное фасадное решение; заявки приходят из спецификации, а не из поиска.</p>
+<h3>Выбор рынков</h3>
+<ul>
+<li><strong>Ставка №1 — структурное остекление в девелопменте и высотках.</strong> Главный драйвер выручки 2027: MF881/MF882, PANELFIX, огнезащита. Высотный фасад покупается решением, а не герметиком — девелоперу нужны расчёт шва, совместимость, технадзор и гарантия.</li>
+<li><strong>Ставка №2 — заводы стеклопакетов.</strong> 30% выручки, предсказуемый повторяющийся спрос. Покупают по кг, по стабильности партии и техпаспорту — здесь выигрываем документами и надёжностью, а не скидкой.</li>
+<li><strong>Рычаг — проектировщики.</strong> 0% выручки, но решают вход в проект: кто внесён в спецификацию, тот выиграл сделку до ценового торга. Отдельный трек — облегчаем им работу: типовые узлы, протоколы, калькулятор.</li>
+<li><strong>Ниша — дорожные и аэродромные швы MF850.</strong> Швы 6–102 мм, без грунтовки, −50…+80 °C, почти без конкуренции.</li>
+</ul>
+<p>Что сознательно не трогаем: розница и маркетплейсы как канал роста (дороже Soudal на 60–170%), бытовой B2C, «прочие» сегменты без данных.</p>
+<h3>Драйверы роста (данные продаж 2024–2026)</h3>
+<p>Рост 2026 — это рост цены и микса, а не количества: выручка 840 → 707 → 933 млн ₽ при падении объёма и росте средней цены. Двигатели уже есть, стратегия их усиливает:</p>
+<table class="zebra">
+<tr><th>Драйвер</th><th>Роль</th><th>Динамика</th></tr>
+<tr><td>MF881 — структурный 2K</td><td>двигатель №1, ≈40% выручки</td><td class="growth">+331% / +358% / +320%</td></tr>
+<tr><td>MF840 — полисульфид</td><td>двигатель №2, ≈15–18%</td><td class="growth">+272% / +147%</td></tr>
+<tr><td>MF882 — стеклопакетный 2K</td><td>двигатель №3</td><td class="growth">+101%</td></tr>
+<tr><td>MF850 — дорожные швы</td><td>ставка-ниша</td><td class="growth">+1 970%</td></tr>
+<tr><td>MF899 / MF889F серый</td><td>падают</td><td class="growth neg">−22% / −26%</td></tr>
+</table>
+<h3>Системные решения сайта</h3>
+<table>
+<tr><th>Решение</th><th>Продукты</th><th>Статус</th></tr>
+<tr><td>Структурное остекление</td><td>MF881-25, MF881</td><td><span class="pill invest">инвестируем</span></td></tr>
+<tr><td>Вклейка стеклопакетов</td><td>MF881-25W, MF883, MF882/MF840</td><td><span class="pill invest">инвестируем</span></td></tr>
+<tr><td>Спайдерное остекление</td><td>MF889, MF889T</td><td><span class="pill hold">держим</span></td></tr>
+<tr><td>Скрытая клеевая НФС</td><td>PANELFIX</td><td><span class="pill bet">ставка</span></td></tr>
+<tr><td>EPDM-система FES</td><td>MF500 + MF521 + MF899</td><td><span class="pill bet">ставка</span></td></tr>
+</table>
+<p><span class="pill bet">Пробел</span> на системной странице нет MF850 — добавить 13-м решением.</p>
+<h3>Позиционирование</h3>
+<blockquote>Одна система на все швы фасада и стеклопакета + испытание на образцах заказчика до сделки + расчёт шва, технадзор и гарантия по проекту.</blockquote>
+<p>Три опоры: <span class="tag">одна система на весь узел</span><span class="tag">испытание до сделки</span><span class="tag">дорожный шов без грунтовки</span>. Ключевая логика: отсутствие ETA — не слабость, а вход в продажу.</p>
+<h3>Пакеты</h3>
+<table>
+<tr><th>Пакет</th><th>Для кого</th><th>Внутри</th><th>Защита от скидки</th></tr>
+<tr><td>«Фасад под ключ» — флагман</td><td>девелопер, генподрядчик, фасадный подрядчик</td><td>материалы + расчёт шва + испытание + технадзор + обучение + гарантия</td><td>цена = решение + ответственность</td></tr>
+<tr><td>«Стабильная партия»</td><td>завод стеклопакетов</td><td>полисульфид/2K + ТП + стабильность партии</td><td>снимает страх остановки линии</td></tr>
+<tr><td>«Испытание под узел»</td><td>проектировщик, подрядчик</td><td>лабораторное подтверждение под проект</td><td>создаёт зависимость от марки</td></tr>
+</table>
+<h3>Каналы и бюджет</h3>
+<table class="zebra">
+<tr><th>Канал</th><th>Доля</th><th>Что делаем</th></tr>
+<tr><td>Проектировщики и спецификация</td><td class="mono">40%</td><td>раздел для проектировщика, библиотека узлов, 5–7 интервью, бесплатный расчёт шва</td></tr>
+<tr><td>Прямые продажи (кейсы, email, QB)</td><td class="mono">30%</td><td>3 кейса, 2 email-цепочки, единый оффер, программа QB</td></tr>
+<tr><td>Цифровой приём спроса</td><td class="mono">20%</td><td>3 посадочные, карточки, форма «пришлите узел», Директ-тест</td></tr>
+<tr><td>Полевые встречи / road-show</td><td class="mono">10%</td><td>20 целевых контактов с институтами и девелоперами</td></tr>
+</table>
+<p>Бюджет — <strong>8–12% годовой маржи</strong> (14–20 млн ₽). Правило: ни рубля в платный трафик без атрибуции.</p>
+<h3>Цели года</h3>
+<ul class="check">
+<li>Маржа ≥ 20% (цель 20–25%).</li>
+<li>100% сделок с источником и сегментом.</li>
+<li>3 кейса, 20 целевых встреч, 3 посадочные.</li>
+<li>Первые сделки через спецификацию.</li>
+</ul>
+<h3>Дорожная карта</h3>
+<table>
+<tr><th>Фаза</th><th>Срок</th><th>Содержание</th></tr>
+<tr><td>0</td><td class="mono">W1–2</td><td>атрибуция, оффер, документы</td></tr>
+<tr><td>1</td><td class="mono">янв–март</td><td>посадочные, пилот QB</td></tr>
+<tr><td>2</td><td class="mono">апр–июнь</td><td>кейсы, прайс-модель</td></tr>
+<tr><td>3</td><td class="mono">июль–сент</td><td>масштаб, MF850, PANELFIX</td></tr>
+<tr><td>4</td><td class="mono">окт–дек</td><td>протокол под узел, план 2028</td></tr>
+</table>
+<h3>Чего не делаем в 2027</h3>
+<p>Маркетплейсы и розничная полка · выставки · ребрендинг сверх минимума · соцсети как трафик · «дешевле импортного», «европейское качество», «гарантия 50 лет».</p>
+</section>
+<section class="tab" id="b1">
+<div class="sec-head"><span class="idx">02</span><h2>Бренд-платформа</h2></div>
+<blockquote>Доказанный узел.</blockquote>
+<p><strong>Суть:</strong> SILANDE продаёт не герметик, а инженерную уверенность — фасадный узел, который проходит проект.</p>
+<p><strong>Позиционирование:</strong> для проектировщиков, фасадных подрядчиков и заводов стеклопакетов SILANDE — единственная марка, которая закрывает все швы фасада и стеклопакета одной системой и доказывает применимость испытанием на образце заказчика до сделки.</p>
+<p><strong>Обещание:</strong> «Мы не продаём бумагу — мы испытываем ваш узел до сделки».</p>
+<h3>Три опоры</h3>
+<div class="grid">
+<div class="card"><h4> Одна система на весь узел</h4><p>Структурная вклейка, полисульфид, скрытая приклейка панелей, огнезащита — совместимость внутри системы.</p></div>
+<div class="card"><h4> Испытание до сделки</h4><p>0% повреждения адгезии после воды и УФ. Испытания с NORDFOX, ALUTECH, SEGAL, U-KON, HILTI.</p></div>
+<div class="card"><h4> Ответственность по проекту</h4><p>Расчёт шва, технадзор, обучение, гарантия. Производство в РФ с 2025.</p></div>
+</div>
+<h3>Миссия и границы</h3>
+<p>Миссия: делать светопрозрачные фасады и стеклопакеты надёжными на весь срок службы. Границы: не бытовой герметик, не дешёвая замена Sika/Dow, не «европейское качество», не «сертифицированный №1», не маркетплейс-бренд.</p>
+<h3>Персоны — что говорим каждой</h3>
+<div class="grid">
+<div class="card"><h4>Технолог завода</h4><p>«Стабильная партия: ТП + цена за кг».</p></div>
+<div class="card"><h4>Фасадный подрядчик</h4><p>«Узел под ключ: расчёт + испытание + технадзор».</p></div>
+<div class="card"><h4>Проектировщик</h4><p>«Типовые узлы + расчёт + внесите в спецификацию».</p></div>
+<div class="card"><h4>Девелопер</h4><p>«Фасад под ключ: одна марка за весь узел».</p></div>
+</div>
+<h3>Мастер-сообщение</h3>
+<blockquote>Одна система на все швы фасада и стеклопакета. Испытание до сделки. Гарантия по проекту.</blockquote>
+<p>По системам: MF881 «Держит фасад с первого шва» · PANELFIX «Невидимое крепление» · MF882/MF840 «Статически сильнее» · MF889 «Герметично при ±35%» · MF850 «Шов 6–102 мм без грунтовки».</p>
+<h3>Голос и стоп-лист</h3>
+<p>Цифра вместо прилагательного, ссылка на стандарт (EN 1279, ASTM C920, GB 16776), честно про ограничения, одна публикация = один узел. <span class="bad">Запрещено:</span> «инновационный», «уникальный», «№1», «высокое качество» без чисел, «гарантия 50 лет», «европейское качество», «полная сертификация», «дешевле импортного».</p>
+<h3>Слоганы</h3>
+<p><span class="tag">Доказано на вашем узле</span><span class="tag">Фасад, который проходит проект</span><span class="tag">Одна система. Один узел. Одна ответственность</span></p>
+</section>
+<section class="tab" id="q1">
+<div class="sec-head"><span class="idx">03</span><h2>Программа QB (Quality Bond)</h2></div>
+<blockquote>Сертификат = допуск к продукту и поддержке, а не бейдж.</blockquote>
+<p>QB — это не лояльность и не анкета. Это Quality Bond: реестр партнёров, получивших сертификат одобрения на выполнение структурного остекления с SILANDE.</p>
+<h3>1. Сегментация партнёров: Bronze / Silver / Gold</h3>
+<p><strong>Критерии входа по уровням</strong></p>
+<table>
+<tr><th>Критерий</th><th>Bronze</th><th>Silver</th><th>Gold</th></tr>
+<tr><td>Скоринг (подтверждённый)</td><td>≥60</td><td>≥70 два квартала</td><td>≥85 два квартала</td></tr>
+<tr><td>Выполнение плана выручки</td><td>—</td><td>≥90%</td><td>≥100%</td></tr>
+<tr><td>Покрытие ассортимента</td><td>≥30%</td><td>≥50%</td><td>≥70%</td></tr>
+<tr><td>Аттестованных специалистов</td><td>1</td><td>2</td><td>3</td></tr>
+<tr><td>Сдача sell-out</td><td>—</td><td>ежемесячно</td><td>ежемесячно</td></tr>
+<tr><td>Нарушения ценовой политики / конфликты</td><td>0 за квартал</td><td>0</td><td>0</td></tr>
+<tr><td>Доля в закупке партнёра</td><td>—</td><td>—</td><td>≥30%</td></tr>
+<tr><td>Маркетинговая активность</td><td>—</td><td>участие в акциях</td><td>≥2 активности + совместный план</td></tr>
+<tr><td>NPS конечных клиентов</td><td>—</td><td>—</td><td>≥40</td></tr>
+<tr><td>Срок действия статуса</td><td>12 мес.</td><td>12 мес.</td><td>12 мес.</td></tr>
+<tr><td>Подтверждение</td><td>1 раз в 24 мес.</td><td>ежегодно + обзор</td><td>ежегодно + обзор</td></tr>
+</table>
+<p><strong>Правила перехода</strong></p>
+<table>
+<tr><th>Переход</th><th>Условие</th></tr>
+<tr><td>Bronze → Silver</td><td>скоринг ≥70 два квартала + план ≥90% + покрытие ≥50% + 2 аттестации + sell-out + 0 нарушений</td></tr>
+<tr><td>Silver → Gold</td><td>скоринг ≥85 два квартала + план ≥100% + покрытие ≥70% + 3 аттестации + доля ≥30% + NPS ≥40 + маркетинговый план</td></tr>
+<tr><td>Gold → Silver</td><td>скоринг &lt;80 один квартал — предупреждение; &lt;70 — понижение</td></tr>
+<tr><td>Silver → Bronze</td><td>скоринг &lt;60 два месяца или неисполнение плана корректировки</td></tr>
+<tr><td>Bronze → выход</td><td>скоринг &lt;60 два квартала; 0 отгрузок 6 мес.; чёрный флаг</td></tr>
+</table>
+<p><strong>Дополнительные правила</strong></p>
+<ul>
+<li><strong>Квота Gold</strong> — не более 15% сети, иначе уровень обесценивается.</li>
+<li><strong>Карантин</strong> — после повышения статус действует квартал без права понижения.</li>
+<li><strong>Комплаенс-барьер</strong> — при низком балле блока C повышение невозможно.</li>
+<li><strong>Максимум одно понижение за квартал.</strong></li>
+</ul>
+<h3>2. Скоринговая модель (100 баллов, окно 3 месяца)</h3>
+<table>
+<tr><th>Блок</th><th>Вес</th><th>Метрики</th></tr>
+<tr><td>A. Компетенция</td><td>25</td><td>аттестация 10, обучение 5, техготовность 5, NPS 5</td></tr>
+<tr><td>B. Результат</td><td>35</td><td>план 15, динамика YoY 8, покрытие 7, доля в закупке 5</td></tr>
+<tr><td>C. Комплаенс</td><td>25</td><td>цена 8, конфликты 5, sell-out 7, договоры 5</td></tr>
+<tr><td>D. Клиентский контур</td><td>15</td><td>рекламации 6, SLA 4, активность 5</td></tr>
+</table>
+<p><strong>Ключевые правила расчёта:</strong> нет данных ≠ ноль (вес пересчитывается); sell-out обнуляется при неподаче 2 месяца; минимум по блоку C; чёрные флаги блокируют преференции; порог повышения ≥85 ×2 кв., понижения &lt;60 ×2 мес.</p>
+<h3>3. Светофор</h3>
+<table>
+<tr><th>Зона</th><th>Скоринг</th><th>Действия</th><th>Преференции</th></tr>
+<tr><td> Зелёный</td><td>≥80</td><td>приоритетная поддержка, кандидат на повышение</td><td>в полном объёме</td></tr>
+<tr><td> Жёлтый</td><td>60–79</td><td>план корректировки 30 дней</td><td>базовые</td></tr>
+<tr><td> Красный</td><td>&lt;60</td><td>уведомление → план → приостановка</td><td>расширенные приостановлены</td></tr>
+<tr><td> Чёрный флаг</td><td>—</td><td>немедленный разбор</td><td>заблокированы</td></tr>
+</table>
+<h3>4. Регламент проверок</h3>
+<table>
+<tr><th>Уровень</th><th>Что проверяется</th><th>Кто</th><th>Периодичность</th></tr>
+<tr><td>1. Камеральная</td><td>данные 1С, sell-out, LMS, рекламации</td><td>аналитик (авто)</td><td>ежемесячно</td></tr>
+<tr><td>2. Дистанционный обзор</td><td>причины отклонений, план корректировки</td><td>партнёрский менеджер</td><td>ежеквартально</td></tr>
+<tr><td>3. Выездной аудит</td><td>склад, витрина, техготовность, бренд-стандарты</td><td>аудитор + инженер</td><td>ежегодно + триггер</td></tr>
+</table>
+<h3>5. Мотивация, привязанная к скорингу</h3>
+<p><strong>5.1 Принципы</strong></p>
+<ol>
+<li><strong>Платим за подтверждённое поведение (балл), а не за обещание роста.</strong></li>
+<li><strong>Две корзины:</strong> деньги (rebate, MDF) и неденьги (техподдержка, защита сделки, приоритет, обучение). Вторая часто дешевле и сильнее.</li>
+<li><strong>Лаг выплаты — квартал;</strong> clawback при выявленном нарушении или фальсификации данных.</li>
+<li><strong>Бюджет преференций ≤ X% маржи партнёра</strong> — иначе программа финансирует чужую рентабельность.</li>
+</ol>
+<p><strong>5.2 Матрица бонусов</strong></p>
+<table>
+<tr><th>Скоринг</th><th>Категория</th><th>Rebate (ретро-бонус)</th><th>MDF (маркетинговый фонд)</th><th>Техподдержка</th><th>Защита сделки</th><th>Отсрочка</th></tr>
+<tr><td>90–100</td><td>Gold+ / партнёр года</td><td>+2,0%</td><td>3%</td><td>приоритет</td><td>да</td><td>+15 дн.</td></tr>
+<tr><td>80–89</td><td>Gold</td><td>+1,5%</td><td>2%</td><td>приоритет</td><td>да</td><td>+7 дн.</td></tr>
+<tr><td>70–79</td><td>Silver</td><td>+0,5%</td><td>0–1% под план</td><td>по плану</td><td>по решению</td><td>базис</td></tr>
+<tr><td>60–69</td><td>Bronze</td><td>0</td><td>—</td><td>базовая</td><td>—</td><td>базис</td></tr>
+<tr><td>&lt;60</td><td>вне программы</td><td>0</td><td>—</td><td>—</td><td>—</td><td>сокращение</td></tr>
+</table>
+<p><strong>5.3 Защита от «накрутки»</strong></p>
+<p>Rebate не начисляется дважды на одну сделку; MDF выдаётся только против измеримого плана (мероприятие → заявки → конверсия); при фиктивном sell-out — возврат премий за период; цена ниже floor обнуляет бонусный период независимо от объёма.</p>
+<h3>6. Дорожная карта внедрения</h3>
+<table>
+<tr><th>Этап</th><th>Срок</th><th>Результат</th></tr>
+<tr><td>Э0 Диагностика as-is</td><td>W1–W4</td><td>отчёт as-is, базовые KPI</td></tr>
+<tr><td>Э1 Проектирование модели</td><td>W4–W9</td><td>пакет документов, скоринг-карта</td></tr>
+<tr><td>Э2 Пилот</td><td>W10–W20</td><td>10–15 партнёров, Go/No-go</td></tr>
+<tr><td>Э3 Масштабирование</td><td>W21–W36</td><td>100% партнёров в контуре</td></tr>
+<tr><td>Э4 Автоматизация</td><td>W25–W44</td><td>дашборд, кабинет партнёра</td></tr>
+<tr><td>Э5 Институционализация</td><td>W40–W52</td><td>ре-сертификация, план год 2</td></tr>
+</table>
+<h3>7. Риски</h3>
+<table>
+<tr><th>Риск</th><th>Влияние</th><th>Мера</th></tr>
+<tr><td>Формальная сертификация</td><td>программа дискредитирована</td><td>цифровые критерии, аудит, апелляция</td></tr>
+<tr><td>Сопротивление отчётности</td><td>скоринг недостоверен</td><td>обмен: sell-out ↔ техподдержка и MDF</td></tr>
+<tr><td>Потеря ключевого партнёра</td><td>падение выручки</td><td>понижение только после плана корректировки</td></tr>
+<tr><td>Конфликт каналов</td><td>демпинг</td><td>правила регистрации сделок, защита проекта</td></tr>
+<tr><td>Бюрократизация</td><td>саботаж регламента</td><td>один отчёт в месяц, автоматизация</td></tr>
+<tr><td>Накрутка sell-out</td><td>ложная картина</td><td>clawback, проверка первички</td></tr>
+</table>
+<h3>Глоссарий терминов</h3>
+<ul class="check">
+<li><strong>Rebate (ретро-бонус)</strong> — возврат % от оборота закупок по итогам периода.</li>
+<li><strong>MDF (маркетинговый фонд)</strong> — целевые деньги на совместное продвижение.</li>
+<li><strong>Sell-out</strong> — фактические продажи партнёра конечным клиентам.</li>
+<li><strong>NPS</strong> — индекс лояльности клиентов партнёра.</li>
+<li><strong>Скоринг</strong> — балльная оценка партнёра (0–100).</li>
+<li><strong>Комплаенс</strong> — соблюдение правил: цены, договоры, отчётность.</li>
+<li><strong>Clawback</strong> — возврат выплаченных премий при нарушении.</li>
+<li><strong>Floor</strong> — минимально допустимая цена продажи.</li>
+<li><strong>Аттестация</strong> — подтверждение квалификации специалистов.</li>
+<li><strong>Покрытие ассортимента</strong> — доля позиций SILANDE в закупке партнёра.</li>
+<li><strong>Доля в закупке</strong> — какую часть закупок партнёра занимает SILANDE.</li>
+<li><strong>SLA</strong> — срок и качество ответа на обращения.</li>
+<li><strong>Карантин</strong> — период после повышения статуса без права понижения.</li>
+<li><strong>Комплаенс-барьер</strong> — минимальный балл по блоку C для повышения.</li>
+<li><strong>Чёрный флаг</strong> — грубое нарушение, блокировка преференций.</li>
+<li><strong>Тендерный пакет</strong> — готовая документация для участия в тендере.</li>
+<li><strong>Защита сделки</strong> — закрепление проекта или клиента за партнёром.</li>
+<li><strong>Отсрочка</strong> — отсрочка платежа за поставку.</li>
+</ul>
+</section>
+<section class="tab" id="q2">
+<div class="sec-head"><span class="idx">04</span><h2>Связка «Стратегия ↔ QB»</h2></div>
+<blockquote>Стратегия делает SILANDE выбранным в проекте. QB делает партнёра надёжным исполнителем.</blockquote>
+<h3>Как контроль становится поддержкой</h3>
+<p>Контроль в QB — условие доступа к поддержке, а не отчётность: партнёр сдаёт sell-out, аттестует специалистов и держит ценовую политику, потому что иначе теряет техподдержку (расчёт шва, испытание, технадзор) и ценовые преференции.</p>
+<p>Скоринг превращается в объём поддержки в проектах партнёра: чем выше уровень, тем больше ресурсов SILANDE вкладывает в его проекты. Уровень Gold — «партнёр, которому SILANDE даёт максимум поддержки».</p>
+<p>Поддержка приоритизируется под драйверы роста: MF881, MF840, MF882, ставка MF850. Сертификация фиксируется по системам (структурное остекление, НФС, вклейка стеклопакетов, спайдер, EPDM FES, огнестойкость).</p>
+<h3>Как устроена цепочка</h3>
+<ul class="check">
+<li>Проект есть у партнёра или его заказчика — не у SILANDE.</li>
+<li>Проектировщик специфицирует SILANDE (расчёт, протоколы, узлы).</li>
+<li>Партнёр покупает продукт и исполняет проект.</li>
+<li>SILANDE поддерживает: расчёт, испытание, технадзор, гарантия.</li>
+</ul>
+<h3>QB = управление качеством исполнения</h3>
+<p>Сертифицированный партнёр получает больше поддержки и лучшие условия — потому что доказал, что правильно работает с продуктом. Чем выше уровень, тем больше поддержки в его проектах.</p>
+<h3>KPI на стыке</h3>
+<ul class="check">
+<li>Доля проектов партнёра с применением SILANDE.</li>
+<li>Объём закупки и sell-out покрытие.</li>
+<li>Число сертифицированных партнёров.</li>
+<li>Конверсия «расчёт шва → применение в проекте».</li>
+</ul>
+</section>
+
+<section class="tab" id="m1">
+<div class="sec-head"><span class="idx">05</span><h2>SMM-стратегия</h2></div>
+<p class="lead">SMM для SILANDE — не про охваты и подписчиков. Это контентный контур доказательств: одно инженерное ядро, разложенное по четырём поверхностям, которые решают три задачи — спецификация, доказательство и видимость в поиске людей и ИИ.</p>
+<h3>Контент-ядро: одна публикация = один узел</h3>
+<p>Единый принцип из бренд-платформы: не продаём материал, показываем узел. Каждый материал строится по формуле: узел → цифра из протокола → что это значит для инженера → следующий шаг (расчёт / ТП / испытание).</p>
+<h3>Рубрики</h3>
+<table>
+<tr><th>Рубрика</th><th>Формат</th><th>Частота</th><th>Задача</th></tr>
+<tr><td>Узел недели</td><td>разбор одного системного решения (MF881, PANELFIX, MF850…)</td><td>1/нед</td><td>спецификация</td></tr>
+<tr><td>Цифра из протокола</td><td>один факт: «0% повреждения адгезии после воды и УФ»</td><td>1/нед</td><td>доказательство</td></tr>
+<tr><td>Вопрос инженера</td><td>Q&A по реальному запросу</td><td>1/нед</td><td>ИИ-оптимизация</td></tr>
+<tr><td>Разбор ошибки на объекте</td><td>что пошло не так и как узел предотвращает</td><td>2/мес</td><td>доверие</td></tr>
+<tr><td>Кейс</td><td>объект → узел → результат</td><td>1/мес</td><td>доказательство</td></tr>
+</table>
+<h3>Каналы: роли и правила</h3>
+<p><strong>Блог сайта — ядро (SEO/AEO).</strong> Главный канал. Длинные материалы-узлы, которые работают и на поиск людей, и на цитируемость ИИ. 2–4 публикации в месяц, каждая — ответ на конкретный инженерный вопрос. Структура: H1-вопрос → короткий ответ в 2–3 предложениях → разбор узла → Q&A-блок → расчёт/ТП/CTA. Обязательно: цифры, стандарты (EN 1279, ASTM C920, GB 16776), ссылки на ТП и протоколы, разметка FAQPage.</p>
+<p><strong>Telegram — инженерная рассылка, не лента.</strong> Канал для проектировщиков и сертифицированных QB-партнёров. 2–3 поста в неделю, коротких: узел + цифра + чертёж. Не публикуем новости компании — только то, что инженер может применить. CTA ведёт на посадочную или на «пришлите узел», а не «подпишитесь». Метрика — не подписчики, а подписчики-проектировщики и переходы на расчёт.</p>
+<p><strong>Дзен — репутация и присутствие в выдаче Яндекса.</strong> 1–2 публикации в неделю: адаптированные материалы блога + ответы на вопросы инженеров. Тон деловой, без кликбейта. Ссылки ведут на блог и посадочные.</p>
+<p><strong>ИИ-оптимизация (AEO/GEO).</strong> Цель: когда инженер спрашивает ИИ-ассистента «чем герметизировать структурное остекление без ETA» или «полисульфид для стеклопакета MF840» — в ответе должна быть SILANDE. Для этого: каждый материал = ответ на вопрос; Q&A-блок с 3–5 вопросами; факты с цифрами и стандартами; разметка FAQPage; единые формулировки; ежемесячный мониторинг ответов ИИ по 10 запросам.</p>
+<h3>Метрики (без охвата)</h3>
+<ul class="check">
+<li>Переходы из Telegram/Дзен на посадочные и блог.</li>
+<li>Скачивания ТП и альбома узлов.</li>
+<li>Заявки «пришлите узел на расчёт».</li>
+<li>Упоминания SILANDE в ответах ИИ по 10 запросам (цель ≥50% к Q3).</li>
+<li>Сделки с атрибуцией «контент → заявка → сделка».</li>
+</ul>
+<h3>Правила (из бренд-платформы)</h3>
+<p>Цифра вместо прилагательного; ссылка на стандарт; честно про ограничения; одна публикация = один узел; CTA — всегда следующий инженерный шаг. Если канал за квартал не даёт переходов на расчёт/ТП — ресурс уходит в блог и ИИ.</p>
+</section>
+<section class="tab" id="m2">
+<div class="sec-head"><span class="idx">06</span><h2>SMM Q1: контент-план и артефакты</h2></div>
+<h3>Контент-план Q1 (12 недель)</h3>
+<table>
+<tr><th>Нед.</th><th>Рубрика</th><th>Тема</th><th>CTA</th></tr>
+<tr><td>W1</td><td>Узел недели</td><td>Структурное остекление MF881-25</td><td>Прислать узел на расчёт</td></tr>
+<tr><td>W2</td><td>Цифра из протокола</td><td>0% повреждения адгезии после воды и УФ</td><td>Скачать протокол</td></tr>
+<tr><td>W3</td><td>Вопрос инженера</td><td>Можно ли заменить ETA испытанием?</td><td>Запросить испытание</td></tr>
+<tr><td>W4</td><td>Узел недели</td><td>Вклейка стеклопакетов MF882/MF840</td><td>Получить ТП и цену за кг</td></tr>
+<tr><td>W5</td><td>Разбор ошибки</td><td>Почему отслаивается фасадный шов</td><td>Прислать фото узла</td></tr>
+<tr><td>W6</td><td>Вопрос инженера</td><td>Полисульфид или силикон для вторичной герметизации?</td><td>Скачать сравнение</td></tr>
+<tr><td>W7</td><td>Кейс</td><td>Кейс №1: узел, который прошёл проект</td><td>Запросить кейс</td></tr>
+<tr><td>W8</td><td>Узел недели</td><td>MF850: дорожный шов 6–102 мм без грунтовки</td><td>Запросить образец</td></tr>
+<tr><td>W9</td><td>Вопрос инженера</td><td>Как рассчитать шов под панель 1200×1800?</td><td>Открыть калькулятор</td></tr>
+<tr><td>W10</td><td>Узел недели</td><td>PANELFIX: с чем испытан</td><td>Скачать Guide PANELFIX</td></tr>
+<tr><td>W11</td><td>Цифра из протокола</td><td>MF881: удлинение и прочность по TDS</td><td>Скачать TDS</td></tr>
+<tr><td>W12</td><td>Вопрос инженера</td><td>Огнестойкий шов MF899F: где применять</td><td>Запросить подбор</td></tr>
+</table>
+<h3>Готовые посты «Узел недели»</h3>
+<p><strong>MF881-25 · Telegram.</strong> Узел недели: структурное остекление на MF881-25. Стекло в структурном остеклении несут не крепёж, а силиконовый шов. MF881-25 — двухкомпонентный структурный герметик для вклейки стекла в НФС и стеклопакеты. Удлинение и адгезия подтверждены TDS; испытываем на вашем образце до сделки; считаем шов под вашу геометрию. ETA нет — поэтому не продаём бумагу, а проверяем ваш узел. CTA: прислать узел на расчёт.</p>
+<p><strong>MF881-25 · Дзен.</strong> Структурное остекление: почему фасад держит силикон, а не крепёж. В структурном остеклении стеклопакет вклеивается в раму силиконовым герметиком — именно шов несёт ветровую и весовую нагрузку. SILANDE MF881-25 — двухкомпонентный структурный герметик для вклейки стекла в НФС и стеклопакетные конструкции. Что важно проверить инженеру до монтажа: совместимость с подсистемой, расчёт шва под ветровую нагрузку и адгезию на реальном образце. Поэтому мы испытываем материал на образцах заказчика до сделки и считаем шов по его геометрии. Отсутствие ETA закрываем не словами, а протоколом испытаний на конкретном узле. CTA: прислать чертёж узла на расчёт.</p>
+<p><strong>MF850 · Telegram.</strong> Узел недели: дорожный шов 6–102 мм без грунтовки. MF850 — полисульфид для дорожных и аэродромных швов. Ширина шва 6–102 мм, температура эксплуатации −50…+80 °C. Главная экономика: не нужна грунтовка по бетону — на объекте исчезает целая операция. CTA: запросить образец MF850.</p>
+<p><strong>MF850 · Дзен.</strong> Дорожный шов без грунтовки: где экономится целая операция на объекте. Герметизация деформационных швов на дорогах и аэродромах обычно требует подготовки основания и грунтовки. SILANDE MF850 — полисульфидный герметик для швов 6–102 мм, который работает по бетону без грунтовки при температурах −50…+80 °C. Для подрядчика это меньше технологических операций, меньше простоев техники и предсказуемый срок работ. Для проектировщика — узел, который можно закладывать в спецификацию с известными параметрами. CTA: запросить образец и технические данные MF850.</p>
+<p><strong>PANELFIX · Telegram.</strong> Узел недели: скрытое крепление фасадных панелей PANELFIX. Клеевая система невидимой фиксации панелей для НФС. Шов 12×3 мм, панели до 1200×1800, ветровая нагрузка до 2000 Па. Испытан с подсистемами NORDFOX, ALUTECH, SEGAL, U-KON, HILTI — совместимость подтверждена, а не обещана. CTA: скачать Guide PANELFIX.</p>
+<p><strong>PANELFIX · Дзен.</strong> Скрытое крепление панелей НФС: почему клей надёжнее видимого крепежа. Скрытая клеевая система PANELFIX позволяет фиксировать фасадные панели без видимого крепежа — фасад получается ровным. Система рассчитана на панели до 1200×1800 мм и ветровую нагрузку до 2000 Па. Ключевой вопрос для подрядчика — совместимость с конкретной подсистемой. PANELFIX испытан с пятью подсистемами: NORDFOX, ALUTECH, SEGAL, U-KON, HILTI. Перед применением считаем шов и подтверждаем адгезию на образце заказчика. CTA: скачать руководство PANELFIX.</p>
+<h3>ИИ-оптимизация по шагам (AEO/GEO)</h3>
+<p><strong>Шаг 1. Структура статьи.</strong> H1 — вопрос инженера; сразу 2–3 предложения прямого ответа (40–60 слов, то, что ИИ цитирует дословно); затем разбор узла; Q&A-блок; цифры; CTA. Прямой ответ идёт до длинного разбора.</p>
+<p><strong>Шаг 2. FAQ-блок.</strong> 3–5 вопросов с короткими ответами. Пример: «Можно ли применять MF881 без ETA? — MF881 не имеет ETA/ETAG 002. SILANDE предлагает испытание материала на образцах заказчика и расчёт шва под конкретный узел до сделки.»</p>
+<p><strong>Шаг 3. Микроразметка.</strong> FAQPage + Article + Product (JSON-LD) на каждой статье и карточке.</p>
+<p><strong>Шаг 4. LLMs.txt.</strong> Файл в корне сайта с ключевыми фактами и ссылками на системные решения и документы.</p>
+<p><strong>Шаг 5. Мониторинг цитируемости.</strong> Ежемесячно прогоняем 10 запросов (герметик для структурного остекления, полисульфид для стеклопакета, чем заменить Sika, MF850, SILANDE) в ChatGPT, Perplexity, GigaChat, Яндекс Нейро и фиксируем, упоминается ли SILANDE и с каким фактом.</p>
+<h3>Чек-лист запуска (неделя 0)</h3>
+<ul class="check">
+<li>Утвердить контент-ядро и 5 рубрик.</li>
+<li>Создать Telegram-канал: название, описание, закреп с навигацией.</li>
+<li>Создать и настроить канал в Дзене.</li>
+<li>Подготовить шаблон AEO-статьи (H1-вопрос → ответ → узел → FAQ → CTA).</li>
+<li>Добавить FAQPage-разметку и завести /llms.txt.</li>
+<li>Согласовать с инженерной службой регламент проверки фактов.</li>
+<li>Составить список 10 целевых запросов для мониторинга ИИ.</li>
+</ul>
+
+</section>
+
+<section class="tab" id="e1">
+<div class="sec-head"><span class="idx">06</span><h2>SEO в магазине Gflex</h2></div>
+<blockquote>gflex.ru ловит «купить и цену», silande.ru — инженерный запрос.</blockquote>
+<p>Площадки не конкурируют: магазин отвечает на коммерческий спрос («купить MF881», «MF840 цена за кг»), сайт марки — на инженерный («как рассчитать шов», «герметик для структурного остекления»). Между ними сквозная перелинковка.</p>
+<h3>Приоритеты SKU</h3>
+<p><span class="tag">P0: MF881, MF840, MF882</span><span class="tag">P1: MF889, MF850, PANELFIX</span><span class="tag">P2: MF899F, MF889F, MF1509, MF1602</span></p>
+<h3>Витрина на silande.ru: не дублируем</h3>
+<p>Полноценную витрину (цены и корзина) на silande.ru не разворачиваем — она уже есть на gflex.ru, и дубль размоет позиции по коммерческим запросам. silande.ru отвечает на «что и почему» (каталог системных решений, характеристики, ТП, протоколы), gflex.ru — на «где купить и сколько». На silande.ru — каталог решений без цен и корзины + блок «Цена и наличие → gflex.ru»; из gflex-карточек — ссылка «Техпаспорт и расчёт → silande.ru».</p>
+<h3>Структура каталога</h3>
+<p>Брендовая секция SILANDE из 6 линеек: структурные, стеклопакетные, атмосферостойкие, дорожные, скрытая приклейка, комплектующие. Сейчас 21 адрес на 3 линейки — сводим к 3 карточкам с модификациями; MF889 — один URL + canonical.</p>
+<h3>Карточка товара</h3>
+<ul class="check">
+<li>Title: «Герметик MF881 купить — структурный силикон 2K, цена за кг».</li>
+<li>H1 с артикулом и применением; цена за единицу и за кг (заводы покупают в кг).</li>
+<li>Блоки: назначение, характеристики, документы, «испытание до сделки», Q&A.</li>
+<li>Микроразметка Product (sku, price, availability) + BreadcrumbList + Organization.</li>
+</ul>
+<h3>Посадочные под 3 кластера</h3>
+<p>Полисульфидный (MF840, MF850) · Стеклопакетный 2K (MF882, MF881-25W, MF883) · Структурный 2K (MF881, PANELFIX, MF899F).</p>
+<h3>Быстрые победы</h3>
+<ul class="check">
+<li>177 уникальных заголовков вместо шаблона «купить».</li>
+<li>canonical для MF889, 3 карточки вместо 21.</li>
+<li>Разметка Product, цель — топ-3 по P0 к Q3.</li>
+</ul>
+</section>
+
+
+
+
+</div>
+
+<div class="foot">SILANDE® · Marketing Platform 2027 · Стратегия · Бренд · QB · SMM · SEO · Аудит · Продажи</div>
+
+</body>
+</html>
